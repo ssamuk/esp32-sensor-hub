@@ -1,0 +1,20 @@
+{
+  "name": "@upcloud/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "build": "tsc",
+    "test": "node --test test/*.test.ts",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "test:integration": "node --experimental-strip-types --test test/integration/*.test.ts",
+    "migrate": "node --env-file-if-exists=.env dist/migrate-cli.js"
+  },
+  "dependencies": {
+    "fastify": "5.12.8",
+    "pg": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/pg": "8.16.0"
+  }
+}

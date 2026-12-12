@@ -1,0 +1,80 @@
+x-api-image: &api-image
+  image: upcloud-local-api
+  build:
+    context: .
+    dockerfile: docker/node.Dockerfile
+x-database-env: &database-env
+  DATABASE_URL: postgresql://upcloud:${POSTGRES_PASSWORD:?Aseta POSTGRES_PASSWORD projektin juuren .env-tiedostoon}@db:5432/upcloud
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: upcloud
+      POSTGRES_DB: upcloud
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Aseta POSTGRES_PASSWORD projektin juuren .env-tiedostoon}
+      TZ: UTC
+    volumes:
+      - measurements:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U upcloud -d upcloud']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  migrate:
+    <<: *api-image
+    environment: *database-env
+    command: [node, apps/api/dist/migrate-cli.js]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+  api:
+    <<: *api-image
+    environment:
+      <<: *database-env
+      DEVICE_KEY: ${DEVICE_KEY:?Aseta nykyinen DEVICE_KEY projektin juuren .env-tiedostoon}
+      HOST: 0.0.0.0
+      PORT: 3000
+      STALE_AFTER_MS: 300000
+    ports:
+      - '${API_PORT:-3000}:3000'
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    init: true
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health/ready',{signal:AbortSignal.timeout(3500)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+    restart: unless-stopped
+  web:
+    image: upcloud-local-web
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    ports:
+      - '${WEB_PORT:-8080}:8080'
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+  simulator:
+    <<: *api-image
+    profiles: [simulator]
+    environment:
+      API_URL: http://api:3000/api/v1/measurements
+      DEVICE_KEY: ${DEVICE_KEY:?Aseta nykyinen DEVICE_KEY projektin juuren .env-tiedostoon}
+      DEVICE_ID: simulator-01
+      ALLOW_INSECURE_HTTP: 'true'
+      COUNT: ${SIMULATOR_COUNT:-5}
+      UNSYNCED_CLOCK: ${SIMULATOR_UNSYNCED_CLOCK:-false}
+    command: [node, tools/simulator/dist/main.js]
+    depends_on:
+      api:
+        condition: service_healthy
+    init: true
+    restart: 'no'
+volumes:
+  measurements:

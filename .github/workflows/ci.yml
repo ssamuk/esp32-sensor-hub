@@ -1,0 +1,66 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-bookworm
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: synthetic-ci-only
+          POSTGRES_DB: upcloud_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d upcloud_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:integration
+        env:
+          TEST_DATABASE_URL: postgresql://ci:synthetic-ci-only@127.0.0.1:5432/upcloud_test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser -w @upcloud/web
+      - run: npm run check:publication
+  firmware:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Create project-local tool environment
+        run: |
+          python -m venv firmware/.venv
+          firmware/.venv/bin/python -m pip install -r firmware/requirements.txt
+      - name: Compile examples only; never flash
+        run: |
+          test ! -e firmware/include/config.local.h
+          test ! -e firmware/include/cloud.local.h
+          PLATFORMIO_CORE_DIR="$PWD/firmware/.pio/core" firmware/.venv/bin/pio run --project-dir firmware -e esp32doit-devkit-v1 -e esp32doit-devkit-v1-no-sntp -e esp32doit-devkit-v1-https

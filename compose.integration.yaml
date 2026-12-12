@@ -1,0 +1,24 @@
+# Eristetty testitietokanta: ei portteja, volumeja tai paikallisia salaisuuksia.
+services:
+  db-test:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: synthetic-integration-password
+      POSTGRES_DB: upcloud_test
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U test -d upcloud_test']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  integration:
+    build:
+      context: .
+      dockerfile: docker/node.Dockerfile
+      target: test
+    environment:
+      TEST_DATABASE_URL: postgresql://test:synthetic-integration-password@db-test:5432/upcloud_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+    command: [npm, run, 'test:integration']

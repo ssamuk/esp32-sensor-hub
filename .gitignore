@@ -1,0 +1,154 @@
+# Editor and OS files
+/PROJECT_STATUS.md
+/ROADMAP.md
+/AGENTS.md
+
+.idea/
+.DS_Store
+
+# Node dependencies and generated output
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Firmware build output
+.pio/
+firmware/**/cmake-build-*/
+firmware/**/*.elf
+firmware/**/*.bin
+firmware/**/*.hex
+firmware/**/*.map
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+secrets/
+secrets.h
+secrets.json
+!secrets.example.h
+!secrets.example.json
+
+# Terraform local data, state, plans and credentials
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.example.tfvars
+!*.example.tfvars.json
+crash.log
+crash.*.log
+.terraformrc
+terraform.rc
+
+# Kubernetes credentials and private keys
+.kube/
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+!kubeconfig.example
+!kubeconfig.*.example
+!*.example.kubeconfig
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+# Public certificates can be committed under an explicit name.
+!*.public.pem
+
+# Keep dependency lockfiles, including .terraform.lock.hcl, in Git.
+
+# Project-local Python tooling
+.venv/
+__pycache__/
+firmware/include/config.local.h
+firmware/include/cloud.local.h
+
+# Harmless sandbox enforcement probe
+.sandbox-deny-check
+
+# Browser test artifacts
+playwright-report/
+test-results/
+
+# Machine-local agent configuration (keep the portable source template)
+.codex/
+
+# Original hardware photos: not approved for public redistribution
+/docs/images/hardware/
+
+# Local measurement exports, database dumps and runtime data
+*.sql.gz
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+/data/
+/backups/
+/exports/
+/logs/
+*.csv
+*.tsv
+# Versioned migrations stay included; ignore loose SQL dumps instead.
+/dump*.sql
+/backup*.sql
+
+# Personal IDE state and local certificates
+.vscode/
+*.pfx
+*.der
+*.crt
+*.cer
+# SQL outside the migration directory may be a local database dump.
+*.sql
+!apps/api/migrations/*.sql
+
+# Project-local infrastructure tools and sensitive plan/review artifacts
+.tools/
+infra/terraform/plans/
+infra/registry-probe/plans/
+infra/terraform/*.local.*
+*.tfstate.*
+
+infra/kubernetes/plans/
+
+# Local development records and publication-history backup
+/publication-backup.local/
+/SPEC.md
+/codex-project.toml
+/docs/CODEX_PERMISSIONS.md
+/docs/IAC_EVALUATION.md
+/docs/M1_TEST_RESULTS.md
+/docs/M3_TEST_RESULTS.md
+/docs/M4_OPERATIONS.md
+/docs/M4_TEST_RESULTS.md
+/docs/M5_COSTS.md
+/docs/M5_DEPENDENCIES.md
+/docs/M5_SETUP.md
+/docs/M5_TEARDOWN.md
+/docs/M5_TEST_RESULTS.md
+/docs/M6_DECISIONS.md
+/docs/M6_DEPLOYMENT_PLAN.md
+/docs/M6_FINAL_CHECKS.md
+/docs/M6_FIRMWARE_HTTPS.md
+/docs/M6_HISTORY_TRANSFER.md
+/docs/M6_IMAGE_RELEASE.md
+/docs/M6_NETWORK_PLAN.md
+/docs/M6_PREPARATION_TEST_RESULTS.md
+/docs/M6_PUBLIC_HTTPS.md
+/docs/M6_REGISTRY_PLAN.md
+/docs/M6_REGISTRY_TEST.md
+/docs/M6_TEST_RESULTS.md
+/docs/PUBLICATION_CHECKLIST.md
+/docs/SESSION_HANDOFF.md

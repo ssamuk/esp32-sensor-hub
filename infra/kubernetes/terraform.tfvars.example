@@ -1,0 +1,11 @@
+# Synthetic examples only. Replace every digest using inspected linux/amd64 images.
+api_image      = "example-00000000.upcloudcr.com/api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+web_image      = "example-00000000.upcloudcr.com/web@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+postgres_image = "postgres:17-bookworm@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+registry_host  = "example-00000000.upcloudcr.com"
+login_username = "operator"
+# Check the actual SDN CIDR privately before planning.
+lb_backend_cidr = "172.20.50.0/24"
+expose_public = false
+public_network_controls_verified = false
+# Passwords/device key/hash via ephemeral TF_VAR_* only; never in this file.

@@ -1,0 +1,34 @@
+{
+  "name": "upcloud",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "tools/simulator",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "packageManager": "npm@12.2.1",
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present && node --test tools/*.test.mjs",
+    "build": "npm run build --workspaces",
+    "api": "npm run start --workspace @upcloud/api",
+    "simulate": "npm run start --workspace @upcloud/simulator",
+    "smoke": "node tools/smoke.mjs",
+    "setup:local": "node tools/setup-local.mjs",
+    "lint": "eslint .",
+    "test:integration": "npm run test:integration --workspace @upcloud/api",
+    "test:compose": "node tools/compose-check.mjs",
+    "setup:demo": "node tools/setup-demo.mjs",
+    "check:publication": "node tools/check-publication.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "eslint": "10.14.0",
+    "@eslint/js": "9.39.5",
+    "typescript-eslint": "8.72.2"
+  }
+}

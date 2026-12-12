@@ -1,0 +1,13 @@
+# Kuvitteellisia esimerkkejä. Älä tallenna oikeita tunnuksia tai omaa julkista IP:tä Gitiin.
+# Trial voi rajata Helsinkiä. Käyttäjän tilillä uk-lon1 näkyi trialissa sallittuna.
+# Sijainnin muuttaminen olemassa olevaan ympäristöön vaatii korvausplanin tarkistuksen.
+zone               = "fi-hel2"
+name_prefix        = "sensor-hub-learning"
+worker_plan        = "STARTER-2xCPU-4GB"
+worker_count       = 1
+kubernetes_version = "1.35"
+network_cidr       = "172.20.50.0/24"
+
+# TEST-NET-3: tämä EI ole oma osoitteesi eikä mahdollista yhteyttä klusteriin.
+# Korvaa paikallisessa terraform.tfvars-tiedostossa oman liittymäsi julkisella IPv4:llä /32.
+api_allowed_cidrs = ["203.0.113.10/32"]

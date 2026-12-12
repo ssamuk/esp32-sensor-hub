@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kirjaudu – Tilannekeskus</title><link rel="stylesheet" href="/login.css"><script src="/login.js" defer></script></head>
+<body><main><p>Tilannekeskus</p><h1>Kirjaudu mittausnäkymään</h1><p>Mittaukset näkyvät vain kirjautuneelle käyttäjälle.</p>
+<form id="login" method="post" action="/api/v1/auth/login"><label for="username">Käyttäjätunnus</label><input id="username" name="username" autocomplete="username" maxlength="64" required>
+<label for="password">Salasana</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+<button type="submit">Kirjaudu</button><p id="message" role="status" aria-live="polite"></p></form></main></body></html>
